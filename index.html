@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Planilha de Fiscalização</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+  </head>
+  <body>
+    <h1>3ºBRBM-GRv Torres</h1>
+    <h2>Planilha de Fiscalização</h2>
+
+    <div class="btn-container">
+      <button id="btn-gerar-5">Gerar 5 dias</button>
+      <button id="btn-gerar-mais-5">Gerar +5 dias</button>
+      <button id="export-excel">Exportar Excel</button>
+      <button id="export-pdf">Exportar PDF</button>
+      <button id="btn-salvar">💾 Salvar Planilha</button>
+      <button id="btn-nova">🧹 Nova Planilha</button>
+      <button id="btn-historico">📜 Histórico</button>
+    </div>
+
+    <table id="tabela">
+      <thead>
+        <tr>
+          <th>DATA</th>
+          <th>TURNO</th>
+          <th>OPERAÇÃO</th>
+          <th>REALIZADA</th>
+          <th>OBSERVAÇÕES</th>
+          <th>BA</th>
+          <th>AÇÕES</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div id="historico" class="modal hidden">
+      <div class="modal-content">
+        <h3>Histórico de Planilhas</h3>
+        <ul id="lista-historico"></ul>
+        <button onclick="fecharHistorico()">Fechar</button>
+      </div>
+    </div>
+
+    <!-- Bibliotecas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="script.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("./sw.js")
+          .then(() => {
+            console.log("Service Worker registered.");
+          })
+          .catch((err) => console.error("SW error:", err));
+      }
+    </script>
+  </body>
+</html>
